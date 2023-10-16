@@ -37,6 +37,8 @@ Integer programming is a branch of optimization that deals with problems where s
 Understanding the above techniques and when to apply them can greatly assist in effectively dealing with integer programming problems.
 
 
+## using only 16-bit integers
+
 Performing accurate mathematical computations using only 16-bit integers requires careful consideration due to the limitations of the integer range (-32,768 to 32,767) and the lack of floating-point precision. Here are some techniques that you can use:
 
 ### Range Checking

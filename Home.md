@@ -71,19 +71,31 @@ Use algorithms designed to minimize numerical error and to work within the limit
 ### Avoiding Division by Zero
 Always check for divisor zero cases and handle them appropriately, either by skipping the operation or by setting a predefined value.
 
-### Example in Forth (Forth-83 Standard)
-Here is a simple example in Forth that calculates the square of a number using 16-bit integers, taking care to avoid overflow.
+### Safe squaring function converted in MINT:
 
-```forth
-: safe-square ( n -- n^2 )
-    dup abs 182 <  ( Check if abs(n) < sqrt(32767) )
-    if 
-        dup *  ( Square the number )
-    else
-        drop 32767  ( Set to max value to indicate overflow )
-    then ;
+```mint
+// Safe square function for 16-bit integers
+// Input on stack, output on stack
+:Q " " 182 
+   < ( // Check if abs < 182
+     * // If less, multiply
+   ) /E ( 
+     ' #7FFF // If greater, drop and put 32767
+   ) ;
 ```
 
-This Forth code calculates the square of an input number, but first, it checks if the absolute value is less than the square root of 32,767 (approximately 182). If the number is larger, it sets the result to the maximum 16-bit signed integer (32,767) to indicate an overflow condition.
+Let's break this down:
+- `"` duplicates number on stack
+- `182` puts limit on stack 
+- `<` compares for less than
+- If true, does `*` to multiply
+- If false, drops (`'`) and puts #7FFF (32767)
 
-By adhering to strategies like these, you can perform accurate mathematical operations within the constraints of a 16-bit integer data type.
+Test examples:
+```mint
+100 Q .  // Result: 10000
+200 Q .  // Result: 32767 (overflow prevention)
+```
+
+The function prevents overflow by limiting input to numbers whose square will fit in a 16-bit signed integer (-32768 to 32767). The check value 182 is because sqrt(32767) ≈ 181.02.
+
